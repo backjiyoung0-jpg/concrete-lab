@@ -37,4 +37,37 @@ const c = Calc.compare(
 near(c.wcDiff, 10);
 near(c.diff.water, 35);
 
+// 5) 1m³ 절대용적 검토
+const v = Calc.volumeCheck(
+  { cement: 350, water: 175, fine: 780, coarse: 1000, admix: 0 },
+  { cement: "3.15", water: "1.00", fine: "2.60", coarse: "2.65", admix: "1.05" },
+  "2.0"
+);
+assert.ok(v.ok);
+near(v.volume.cement, 350 / 3.15);    // 111.11 L
+near(v.volume.fine, 300);             // 780 / 2.6
+near(v.airVolume, 20);
+const matSum = 350 / 3.15 + 175 + 300 + 1000 / 2.65;
+near(v.materialVolume, matSum);
+near(v.totalVolume, matSum + 20);
+near(v.scaled.cement, 350 * (980 / matSum));
+// 환산 배합은 W/C를 바꾸지 않는다
+near(v.scaled.water / v.scaled.cement, 0.5);
+// 밀도·공기량 오류
+assert.equal(Calc.volumeCheck({ cement: 350, water: 175, fine: 780, coarse: 1000, admix: 0 }, { cement: "0", water: "1", fine: "2.6", coarse: "2.65", admix: "1" }, "2").ok, false);
+assert.equal(Calc.volumeCheck({ cement: 350, water: 175, fine: 780, coarse: 1000, admix: 0 }, Calc.DEFAULT_DENSITY, "25").ok, false);
+
+// 6) 실험 미션 판정
+const { MISSIONS } = require("../js/missions.js");
+const byId = Object.fromEntries(MISSIONS.map((m) => [m.id, m]));
+const std = Calc.calculate({ cement: 350, water: 175, fine: 780, coarse: 1000, admix: 0 });
+assert.equal(MISSIONS.filter((m) => m.check(std, null)).length, 0); // 기본 배합은 아무 미션도 자동 달성하지 않음
+assert.ok(byId.wc45.check(Calc.calculate({ cement: 350, water: 157.5, fine: 780, coarse: 1000, admix: 0 })));
+assert.ok(byId.admix1.check(Calc.calculate({ cement: 350, water: 175, fine: 780, coarse: 1000, admix: 3.5 })));
+assert.ok(byId.keepwc.check(Calc.calculate({ cement: 400, water: 200, fine: 780, coarse: 1000, admix: 0 })));
+assert.ok(!byId.keepwc.check(Calc.calculate({ cement: 400, water: 175, fine: 780, coarse: 1000, admix: 0 })));
+assert.ok(byId.fine40.check(Calc.calculate({ cement: 350, water: 175, fine: 720, coarse: 1060, admix: 0 }))); // 40.4%
+assert.ok(byId.volume1m3.check(std, { ok: true, diff: 3 }));
+assert.ok(!byId.volume1m3.check(std, { ok: true, diff: -34 }));
+
 console.log("calc tests passed");

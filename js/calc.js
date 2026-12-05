@@ -133,9 +133,68 @@
     };
   }
 
+  // 절대용적 검토용 예시 밀도(g/cm³ = kg/L). 실제 값은 재료 시험 성적서 값을 입력해야 한다.
+  var DEFAULT_DENSITY = { cement: "3.15", water: "1.00", fine: "2.60", coarse: "2.65", admix: "1.05" };
+  var DEFAULT_AIR = "2.0";
+
+  /**
+   * 1m³ 부피(절대용적) 검토
+   * 재료 부피(L) = 질량(kg) ÷ 밀도(kg/L)
+   * 공기 부피(L) = 1000 × 공기량(%) ÷ 100   (공기량은 사용자가 정하는 가정값)
+   * 합계 부피(L) = 재료 부피 합 + 공기 부피
+   * 1m³ 환산 질량 = 질량 × (1000 − 공기 부피) ÷ 재료 부피 합
+   */
+  function volumeCheck(mixInput, densityInput, airInput) {
+    var mix = calculate(mixInput);
+    if (!mix.ok) return { ok: false, mixErrors: mix.errors, errors: {} };
+    var errors = {};
+    var density = {};
+    MATERIALS.forEach(function (m) {
+      var p = parseValue(densityInput ? densityInput[m.key] : undefined);
+      if (!p.ok) errors[m.key] = m.name + " 밀도를 숫자로 입력해 주세요.";
+      else if (p.value <= 0) errors[m.key] = m.name + " 밀도는 0보다 커야 합니다.";
+      else if (p.value > 10) errors[m.key] = m.name + " 밀도가 너무 큽니다. (g/cm³ 단위로 입력)";
+      else density[m.key] = p.value;
+    });
+    var a = parseValue(airInput);
+    var air = null;
+    if (!a.ok) errors.air = "공기량을 숫자로 입력해 주세요.";
+    else if (a.value < 0 || a.value >= 20) errors.air = "공기량은 0 이상 20 미만(%)으로 입력해 주세요.";
+    else air = a.value;
+    if (Object.keys(errors).length) return { ok: false, errors: errors };
+
+    var volume = {};
+    var matSum = 0;
+    MATERIALS.forEach(function (m) {
+      volume[m.key] = mix.values[m.key] / density[m.key];
+      matSum += volume[m.key];
+    });
+    var airL = 1000 * air / 100;
+    var total = matSum + airL;
+    var factor = (1000 - airL) / matSum;
+    var scaled = {};
+    MATERIALS.forEach(function (m) { scaled[m.key] = mix.values[m.key] * factor; });
+    return {
+      ok: true,
+      mix: mix,
+      density: density,
+      air: air,
+      volume: volume,
+      materialVolume: matSum,
+      airVolume: airL,
+      totalVolume: total,
+      diff: total - 1000,
+      factor: factor,
+      scaled: scaled
+    };
+  }
+
   var api = {
     MATERIALS: MATERIALS,
     WC_BANDS: WC_BANDS,
+    DEFAULT_DENSITY: DEFAULT_DENSITY,
+    DEFAULT_AIR: DEFAULT_AIR,
+    volumeCheck: volumeCheck,
     parseValue: parseValue,
     validate: validate,
     calculate: calculate,

@@ -361,3 +361,178 @@ a { color: var(--navy-2); }
   .result-actions { justify-content: stretch; }
   .result-actions .btn { flex: 1 1 100%; }
 }
+
+/* =====================================================================
+   2회차 추가: 애니메이션 · 1m³ 부피 검토 · 실험 미션 · 공유 · 인쇄
+   ===================================================================== */
+
+/* ---------- 화면 전환 / 등장 애니메이션 ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  15% { opacity: .55; }
+  85% { opacity: .35; }
+  100% { transform: translateY(-260px) scale(.6); opacity: 0; }
+}
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(47,125,91,.0); } 50% { box-shadow: 0 0 0 6px rgba(47,125,91,.18); } }
+
+.page-enter .page-head,
+.page-enter .card,
+.page-enter .stat,
+.page-enter .hero-inner > *,
+.page-enter .notice { animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+.page-enter .layout-2 > :nth-child(2),
+.page-enter .grid-3 > :nth-child(2), .page-enter .steps > :nth-child(2), .page-enter .grid-2 > :nth-child(2) { animation-delay: .06s; }
+.page-enter .grid-3 > :nth-child(3), .page-enter .steps > :nth-child(3), .page-enter .grid-2 > :nth-child(3) { animation-delay: .12s; }
+.page-enter .steps > :nth-child(4), .page-enter .grid-2 > :nth-child(4) { animation-delay: .18s; }
+.page-enter .hero-inner > :nth-child(2) { animation-delay: .08s; }
+.page-enter .hero-inner > :nth-child(3) { animation-delay: .16s; }
+.page-enter .hero-inner > :nth-child(4) { animation-delay: .24s; }
+
+/* 카드·버튼 반응 */
+.card, .stat { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.step:hover, .concept:hover, .stat:hover { transform: translateY(-3px); box-shadow: 0 6px 22px rgba(29,36,51,.09); }
+.btn-primary { background-image: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.14) 50%, transparent 70%); background-size: 200% 100%; }
+.btn-primary:hover { animation: shimmer 1.2s linear; }
+
+/* 히어로: 떠오르는 골재 입자 */
+.hero-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-particles span {
+  position: absolute; bottom: -20px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d9ccb3, #8e9296 70%);
+  animation: floatUp linear infinite;
+}
+.hero-particles span:nth-child(1)  { left: 6%;  width: 10px; height: 10px; animation-duration: 9s;  animation-delay: 0s; }
+.hero-particles span:nth-child(2)  { left: 14%; width: 6px;  height: 6px;  animation-duration: 7s;  animation-delay: 2s; }
+.hero-particles span:nth-child(3)  { left: 23%; width: 14px; height: 12px; animation-duration: 11s; animation-delay: 1s; }
+.hero-particles span:nth-child(4)  { left: 35%; width: 5px;  height: 5px;  animation-duration: 8s;  animation-delay: 4s; }
+.hero-particles span:nth-child(5)  { left: 47%; width: 9px;  height: 8px;  animation-duration: 10s; animation-delay: 3s; }
+.hero-particles span:nth-child(6)  { left: 56%; width: 4px;  height: 4px;  animation-duration: 6s;  animation-delay: .5s; }
+.hero-particles span:nth-child(7)  { left: 64%; width: 12px; height: 11px; animation-duration: 12s; animation-delay: 5s; }
+.hero-particles span:nth-child(8)  { left: 72%; width: 7px;  height: 7px;  animation-duration: 8s;  animation-delay: 1.5s; }
+.hero-particles span:nth-child(9)  { left: 80%; width: 16px; height: 14px; animation-duration: 13s; animation-delay: 2.5s; }
+.hero-particles span:nth-child(10) { left: 87%; width: 5px;  height: 5px;  animation-duration: 7s;  animation-delay: 6s; }
+.hero-particles span:nth-child(11) { left: 93%; width: 9px;  height: 9px;  animation-duration: 10s; animation-delay: 3.5s; }
+.hero-particles span:nth-child(12) { left: 41%; width: 6px;  height: 6px;  animation-duration: 9s;  animation-delay: 7s; }
+
+/* 게이지 바늘 — 부드럽게 이동 */
+.gauge-marker { transition: left .5s cubic-bezier(.3,1.3,.5,1); }
+
+/* 해설 결과 등장 */
+.ai-output.reveal > * { animation: fadeUp .45s ease both; }
+.ai-output.reveal > :nth-child(2) { animation-delay: .05s; }
+.ai-output.reveal > :nth-child(3) { animation-delay: .1s; }
+.ai-output.reveal > :nth-child(4) { animation-delay: .15s; }
+.ai-output.reveal > :nth-child(5) { animation-delay: .2s; }
+.ai-output.reveal > :nth-child(n+6) { animation-delay: .25s; }
+.note-top { margin: 0 0 10px !important; }
+
+/* ---------- 토스트 ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 12px;
+  font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(29,36,51,.25);
+  transition: opacity .25s ease, transform .25s ease; max-width: calc(100% - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 1m³ 부피 검토 ---------- */
+.card-head h2 small { font-weight: 500; font-size: 13px; }
+.volume-table td, .volume-table th { vertical-align: middle; }
+.mini-input {
+  width: 76px; height: 34px; padding: 0 8px; text-align: right;
+  font: inherit; font-size: 14px; font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: #fcfcfb; color: var(--text);
+}
+.mini-input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(44,71,114,.15); background: #fff; }
+.mini-input.is-error { border-color: var(--err); background: var(--err-soft); }
+.air-wrap { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+.swatch-air { background: #e3e6ea; border: 1px solid var(--line-strong); }
+.volume-bar-wrap { margin: 34px 0 12px; }
+.volume-bar-wrap.is-empty { opacity: .3; }
+.vbar { position: relative; display: flex; height: 26px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); }
+.vseg { height: 100%; transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.vseg:first-child { border-radius: 7px 0 0 7px; }
+.vseg.air { background: repeating-linear-gradient(45deg, #e3e6ea 0 5px, #f3f4f6 5px 10px); }
+.vline { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--err); transition: left .5s ease; }
+.vline em { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--err); white-space: nowrap; margin-bottom: 3px; }
+.vstatus { border-radius: var(--radius-sm); padding: 12px 14px; font-size: 14px; animation: fadeUp .35s ease both; }
+.vstatus p { color: var(--text-2); margin: 4px 0 10px; }
+.vstatus p:last-child { margin-bottom: 0; }
+.vstatus.ok { background: #e8f4ee; border: 1px solid #bfdccc; }
+.vstatus.ok b { color: var(--ok); }
+.vstatus.warn { background: var(--warn-soft); border: 1px solid #ecd6b2; }
+.vstatus.warn > b { color: var(--warn); }
+
+/* ---------- 실험 미션 ---------- */
+.mission-card { margin-top: 20px; }
+.mission-progress { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); font-weight: 600; }
+.mission-meter { width: 120px; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.mission-meter span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ok), #58a982); border-radius: 999px; transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.missions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.mission {
+  display: flex; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: #fcfcfb; transition: border-color .25s, background .25s;
+}
+.mission h3 { font-size: 14.5px; margin: 1px 0 4px; }
+.mission-goal { font-size: 12.5px; color: var(--muted); }
+.mission-now { font-size: 13px; color: var(--navy-2); font-weight: 600; margin-top: 6px !important; font-variant-numeric: tabular-nums; }
+.mission-hint { margin-top: 6px; font-size: 13px; }
+.mission-hint summary { cursor: pointer; color: var(--text-2); }
+.mission-hint p { color: var(--text-2); margin-top: 4px; }
+.mission-learn { display: none; margin-top: 8px; font-size: 13px; background: #e8f4ee; border-radius: 8px; padding: 8px 10px; }
+.mission-learn b { color: var(--ok); font-size: 12px; }
+.mission-learn p { color: var(--text-2); }
+.mission-check {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line-strong);
+  display: grid; place-items: center; color: var(--muted); font-size: 13px; font-weight: 700; background: #fff;
+}
+.mission-check svg { width: 18px; height: 18px; display: none; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.mission.active-now { border-color: #9fcdb6; }
+.mission.done { border-color: #bfdccc; background: #f4faf6; }
+.mission.done .mission-check { background: var(--ok); border-color: var(--ok); }
+.mission.done .mission-check .mission-no { display: none; }
+.mission.done .mission-check svg { display: block; }
+.mission.done .mission-learn { display: block; }
+.mission.just-done .mission-check { animation: pop .5s ease, glow 1.2s ease .3s 2; }
+.mission.just-done .mission-learn { animation: fadeUp .4s ease .15s both; }
+
+/* ---------- 인쇄 (보고서 · PDF 저장) ---------- */
+.print-only { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; font-size: 12px; }
+  .topbar, .footer .credits, .toast, .result-actions, .sliders, .slider, #btn-density-reset, .page-head p:last-child,
+  .page:not(#page-result), #result-empty, .chart-fallback { display: none !important; }
+  .page-head { padding: 8px 0 12px; }
+  .print-only { display: block; }
+  .print-head { border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin-bottom: 6px; }
+  .print-head h1 { font-size: 20px; color: var(--navy); }
+  .print-head p { font-size: 11px; color: var(--text-2); }
+  .card, .stat { box-shadow: none !important; break-inside: avoid; transform: none !important; animation: none !important; }
+  .card:has(.sliders) { display: none; }
+  .layout-2.equal { grid-template-columns: 1fr 1fr; }
+  .result-cards.wide { grid-template-columns: repeat(4, 1fr); }
+  .mini-input { border: none; background: none; width: auto; }
+  .chart-box { height: 230px; }
+  .container { max-width: none; padding: 0; }
+}
+
+/* ---------- 움직임 줄이기 설정 존중 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-particles { display: none; }
+}
+
+@media (max-width: 600px) {
+  .mission-progress { width: 100%; flex-wrap: wrap; }
+  .mission-meter { flex: 1; }
+  .missions { grid-template-columns: 1fr; }
+}
+
+/* 그리드 칸이 내용(차트 캔버스·표) 너비 때문에 화면 밖으로 넓어지지 않도록 */
+.layout-2 > *, .grid-2 > *, .grid-3 > *, .gauge-pair > *, .stack > * { min-width: 0; }
+.chart-box canvas { max-width: 100%; }
