@@ -1,0 +1,15 @@
+{
+  "name": "concrete-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CONCRETE LAB — 건축공학 학생을 위한 교육용 콘크리트 배합 실험 시뮬레이터",
+  "scripts": {
+    "test": "node tests/calc.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.136.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

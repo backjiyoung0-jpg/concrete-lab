@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONCRETE LAB · 콘크리트 배합 실험 시뮬레이터</title>
+  <meta name="description" content="배합 비율을 바꾸면 콘크리트는 어떻게 달라질까? 건축공학 학생을 위한 교육용 콘크리트 배합 실험 시뮬레이터" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" aria-label="CONCRETE LAB 홈">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">CONCRETE <b>LAB</b></span>
+      </a>
+      <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">☰</button>
+      <nav id="nav" class="nav">
+        <a href="#home" data-route="home">HOME</a>
+        <a href="#experiment" data-route="experiment">MIX EXPERIMENT</a>
+        <a href="#result" data-route="result">MIX RESULT</a>
+        <a href="#compare" data-route="compare">MIX COMPARE</a>
+        <a href="#ai" data-route="ai">AI ANALYSIS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section class="page" id="page-home" data-page="home">
+      <div class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">CONCRETE MIX SIMULATOR · 교육용</p>
+          <h1>배합 비율을 바꾸면<br />콘크리트는 어떻게 달라질까?</h1>
+          <p class="hero-sub">시멘트·물·골재·혼화제의 양을 직접 입력하고, 물-시멘트비(W/C)와 배합비를 계산하고,
+            두 배합을 비교하면서 배합 원리를 익혀 보세요.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experiment">실험 시작하기</a>
+            <a class="btn btn-ghost" href="#compare">배합 비교해 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <h2 class="section-title">이렇게 사용해요</h2>
+        <ol class="steps">
+          <li class="card step">
+            <span class="step-no">01</span>
+            <h3>MIX EXPERIMENT</h3>
+            <p>재료별 배합량(kg)을 입력하면 W/C, 배합비, 전체 질량이 바로 계산됩니다.</p>
+          </li>
+          <li class="card step">
+            <span class="step-no">02</span>
+            <h3>MIX RESULT</h3>
+            <p>재료 구성 비율 그래프와 W/C 게이지로 배합을 한눈에 확인합니다.</p>
+          </li>
+          <li class="card step">
+            <span class="step-no">03</span>
+            <h3>MIX COMPARE</h3>
+            <p>배합 A와 B를 나란히 놓고 무엇이 얼마나 달라졌는지 비교합니다.</p>
+          </li>
+          <li class="card step">
+            <span class="step-no">04</span>
+            <h3>AI ANALYSIS</h3>
+            <p>AI가 배합의 특징과 주의점을 쉬운 말로 해설합니다. 계산은 코드가, 해설은 AI가 맡습니다.</p>
+          </li>
+        </ol>
+
+        <h2 class="section-title">핵심 개념 미리 보기</h2>
+        <div class="grid-3">
+          <div class="card concept">
+            <h3>물-시멘트비 (W/C)</h3>
+            <p class="formula">W/C (%) = 물 ÷ 시멘트 × 100</p>
+            <p>시멘트에 대해 물을 얼마나 넣었는지 나타냅니다. 일반적으로 W/C가 낮을수록 강도·내구성이 높아지는 경향이 있고, 높을수록 반죽이 묽어집니다.</p>
+          </div>
+          <div class="card concept">
+            <h3>배합비</h3>
+            <p class="formula">C : W : S : G = 1 : W/C : S/C : G/C</p>
+            <p>시멘트 양을 1로 놓고 다른 재료가 몇 배인지 나타낸 비율입니다. 서로 다른 배합을 같은 기준으로 비교할 수 있습니다.</p>
+          </div>
+          <div class="card concept">
+            <h3>혼화제 사용률</h3>
+            <p class="formula">혼화제 (%) = 혼화제 ÷ 시멘트 × 100</p>
+            <p>감수제·AE제 같은 혼화제는 시멘트 질량에 대한 비율로 관리합니다. 적은 양으로도 성질이 달라질 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>교육용 시뮬레이터 안내</strong>
+          <p>CONCRETE LAB은 콘크리트 배합 원리를 학습하기 위한 교육용 도구입니다. 계산된 W/C와 배합비만으로 실제 압축강도나 콘크리트 품질을 확정할 수 없습니다.
+            실제 배합 설계에는 재료의 특성(밀도·입도 등), 골재의 함수 상태, 목표 강도, 시공 조건, 그리고 시험 배합을 통한 실험 검증이 반드시 필요합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MIX EXPERIMENT ================= -->
+    <section class="page" id="page-experiment" data-page="experiment" hidden>
+      <div class="container">
+        <div class="page-head">
+          <p class="eyebrow">STEP 01</p>
+          <h1>MIX EXPERIMENT</h1>
+          <p>재료별 배합량을 kg 단위로 입력하세요. 값을 바꾸면 결과가 즉시 다시 계산됩니다.</p>
+        </div>
+
+        <div class="layout-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>배합량 입력</h2>
+              <span class="unit-badge">단위: kg</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="예시 배합 불러오기">
+              <span class="preset-label">예시 배합</span>
+              <button type="button" class="chip" data-preset="standard">기본 배합</button>
+              <button type="button" class="chip" data-preset="lowWater">물 적게</button>
+              <button type="button" class="chip" data-preset="highWater">물 많게</button>
+              <button type="button" class="chip" data-preset="admix">혼화제 추가</button>
+            </div>
+            <form class="mix-form" id="form-main" data-form="main" novalidate autocomplete="off"></form>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="btn-reset">초기화</button>
+              <a href="#result" class="btn btn-primary" id="btn-to-result">결과 그래프 보기 →</a>
+            </div>
+            <p class="hint">※ 예시 배합은 1m³ 분량을 가정한 학습용 수치입니다. 혼화제를 쓰지 않으면 0을 입력하세요.</p>
+          </div>
+
+          <div class="stack">
+            <div class="result-cards" id="cards-main"></div>
+            <div class="card">
+              <h2 class="card-title">배합비 (시멘트 = 1)</h2>
+              <div id="ratio-main" class="ratio-block"></div>
+            </div>
+            <div class="card">
+              <h2 class="card-title">물-시멘트비 위치</h2>
+              <div id="gauge-main-mini"></div>
+            </div>
+            <div id="warn-main"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MIX RESULT ================= -->
+    <section class="page" id="page-result" data-page="result" hidden>
+      <div class="container">
+        <div class="page-head">
+          <p class="eyebrow">STEP 02</p>
+          <h1>MIX RESULT</h1>
+          <p>현재 실험 배합의 계산 결과와 그래프입니다. 아래 슬라이더로 물·혼화제 양을 바꿔 보며 변화를 바로 확인할 수 있습니다.</p>
+        </div>
+
+        <div id="result-empty" class="empty" hidden>
+          <p>입력값에 오류가 있어 결과를 표시할 수 없습니다.</p>
+          <a class="btn btn-primary" href="#experiment">입력 화면으로 가기</a>
+        </div>
+
+        <div id="result-body">
+          <div class="result-cards wide" id="cards-result"></div>
+
+          <div class="layout-2 equal">
+            <div class="card">
+              <h2 class="card-title">재료별 질량 구성비</h2>
+              <div class="chart-box"><canvas id="chart-pie" aria-label="재료별 질량 구성 원형 그래프" role="img"></canvas></div>
+              <div id="pie-fallback" class="chart-fallback" hidden></div>
+            </div>
+            <div class="card">
+              <h2 class="card-title">물-시멘트비 (W/C) 게이지</h2>
+              <div id="gauge-result"></div>
+              <div class="wc-explain" id="wc-explain"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">빠른 변화 실험</h2>
+            <p class="muted">슬라이더를 움직이면 실험 배합값이 바뀌고 모든 결과가 즉시 갱신됩니다.</p>
+            <div class="sliders">
+              <label class="slider">
+                <span>물 <b id="sl-water-val"></b> kg</span>
+                <input type="range" id="sl-water" min="80" max="300" step="1" />
+              </label>
+              <label class="slider">
+                <span>혼화제 <b id="sl-admix-val"></b> kg</span>
+                <input type="range" id="sl-admix" min="0" max="15" step="0.1" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">계산 상세</h2>
+            <div class="table-wrap">
+              <table class="data-table" id="table-result"></table>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-ghost" data-send="A">이 배합을 비교 A로 보내기</button>
+            <button type="button" class="btn btn-ghost" data-send="B">이 배합을 비교 B로 보내기</button>
+            <a class="btn btn-primary" href="#ai">AI 분석 받기 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MIX COMPARE ================= -->
+    <section class="page" id="page-compare" data-page="compare" hidden>
+      <div class="container">
+        <div class="page-head">
+          <p class="eyebrow">STEP 03</p>
+          <h1>MIX COMPARE</h1>
+          <p>두 배합 조건 A와 B를 입력하고 차이를 비교해 보세요. 한 가지 재료만 바꾸면 그 재료의 영향을 더 분명하게 볼 수 있습니다.</p>
+        </div>
+
+        <div class="layout-2 equal">
+          <div class="card mix-a">
+            <div class="card-head">
+              <h2><span class="tag tag-a">A</span> 배합 A</h2>
+              <button type="button" class="btn btn-small btn-ghost" data-load="A">실험 배합 불러오기</button>
+            </div>
+            <form class="mix-form" id="form-A" data-form="A" novalidate autocomplete="off"></form>
+          </div>
+          <div class="card mix-b">
+            <div class="card-head">
+              <h2><span class="tag tag-b">B</span> 배합 B</h2>
+              <button type="button" class="btn btn-small btn-ghost" data-load="B">실험 배합 불러오기</button>
+            </div>
+            <form class="mix-form" id="form-B" data-form="B" novalidate autocomplete="off"></form>
+          </div>
+        </div>
+        <div class="compare-tools">
+          <button type="button" class="btn btn-ghost btn-small" id="btn-copy-ab">A → B 복사</button>
+          <button type="button" class="btn btn-ghost btn-small" id="btn-swap">A ↔ B 바꾸기</button>
+        </div>
+
+        <div id="compare-error" class="alert" hidden></div>
+
+        <div id="compare-body">
+          <div class="card">
+            <h2 class="card-title">물-시멘트비 비교</h2>
+            <div class="gauge-pair">
+              <div><p class="gauge-label"><span class="tag tag-a">A</span></p><div id="gauge-A"></div></div>
+              <div><p class="gauge-label"><span class="tag tag-b">B</span></p><div id="gauge-B"></div></div>
+            </div>
+          </div>
+
+          <div class="layout-2 equal">
+            <div class="card">
+              <h2 class="card-title">재료별 사용량 비교 (kg)</h2>
+              <div class="chart-box"><canvas id="chart-compare" role="img" aria-label="재료별 사용량 비교 막대 그래프"></canvas></div>
+            </div>
+            <div class="card">
+              <h2 class="card-title">배합비 차이 (시멘트 = 1)</h2>
+              <div class="chart-box"><canvas id="chart-ratio" role="img" aria-label="배합비 비교 막대 그래프"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">비교표</h2>
+            <div class="table-wrap"><table class="data-table" id="table-compare"></table></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">배합 조건에 따른 일반적인 특성 차이</h2>
+            <div id="compare-explain" class="explain"></div>
+            <p class="hint">※ 위 설명은 교재에서 일반적으로 다루는 경향을 정리한 것으로, 실제 강도·슬럼프 값은 시험으로 확인해야 합니다.</p>
+            <div class="result-actions">
+              <a class="btn btn-primary" href="#ai" id="btn-compare-ai">이 비교를 AI로 분석하기 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AI ANALYSIS ================= -->
+    <section class="page" id="page-ai" data-page="ai" hidden>
+      <div class="container">
+        <div class="page-head">
+          <p class="eyebrow">STEP 04</p>
+          <h1>AI ANALYSIS</h1>
+          <p>코드로 계산한 결과를 AI에게 전달해 쉬운 말로 해설을 받습니다. AI는 계산을 하지 않고, 검증되지 않은 강도·슬럼프 수치를 예측하지 않도록 설정되어 있습니다.</p>
+        </div>
+
+        <div class="layout-2">
+          <div class="card">
+            <h2 class="card-title">분석 대상 선택</h2>
+            <div class="seg" role="radiogroup" aria-label="분석 대상">
+              <label><input type="radio" name="ai-target" value="main" checked /> <span>현재 실험 배합</span></label>
+              <label><input type="radio" name="ai-target" value="compare" /> <span>A·B 비교</span></label>
+            </div>
+            <div id="ai-summary" class="ai-summary"></div>
+            <button type="button" class="btn btn-primary btn-block" id="btn-ai">AI 분석 요청</button>
+            <p class="hint" id="ai-cooldown" aria-live="polite"></p>
+          </div>
+
+          <div class="card ai-output-card">
+            <div class="card-head">
+              <h2>분석 결과</h2>
+              <span class="source-badge" id="ai-source" hidden></span>
+            </div>
+            <div id="ai-output" class="ai-output" aria-live="polite">
+              <p class="muted">왼쪽에서 분석 대상을 고르고 <b>AI 분석 요청</b>을 눌러 주세요.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">배합 학습 노트</h2>
+        <div class="grid-2">
+          <details class="card learn" open>
+            <summary>재료별 역할</summary>
+            <ul>
+              <li><b>시멘트</b> — 물과 수화 반응을 일으켜 굳으면서 골재를 붙잡는 결합재 역할을 합니다.</li>
+              <li><b>물</b> — 수화 반응에 필요하고 반죽을 다룰 수 있게 해 줍니다. 반응에 쓰이고 남은 물은 굳은 뒤 공극의 원인이 될 수 있습니다.</li>
+              <li><b>잔골재(모래)</b> — 굵은골재 사이 빈틈을 채우고 반죽의 점성·마감성에 영향을 줍니다.</li>
+              <li><b>굵은골재(자갈)</b> — 콘크리트 부피의 큰 부분을 차지하며 뼈대 역할을 합니다.</li>
+              <li><b>혼화제</b> — 소량을 넣어 작업성, 공기량, 응결 시간 등을 조절합니다(감수제, AE제 등).</li>
+            </ul>
+          </details>
+          <details class="card learn" open>
+            <summary>물-시멘트비가 중요한 이유</summary>
+            <ul>
+              <li>일반적으로 W/C가 낮을수록 굳은 콘크리트가 치밀해져 강도·내구성이 높아지는 경향이 있습니다.</li>
+              <li>반대로 W/C가 높으면 반죽이 묽어져 다루기는 쉬워지지만, 강도 저하·건조수축·재료분리 위험이 커지는 경향이 있습니다.</li>
+              <li>그래서 물을 늘리지 않고 작업성을 확보하려고 감수제 같은 혼화제를 사용합니다.</li>
+              <li>실제 목표 강도에 필요한 W/C는 사용 재료와 조건에 따라 달라 시험 배합으로 정합니다.</li>
+            </ul>
+          </details>
+          <details class="card learn">
+            <summary>계산값과 일반적 경향을 구분하세요</summary>
+            <ul>
+              <li><b>계산값</b> — W/C, 배합비, 전체 질량, 혼화제율처럼 입력값에서 정확히 계산되는 수치입니다.</li>
+              <li><b>일반적 경향</b> — "W/C가 높으면 강도가 낮아지는 경향"처럼 교재에서 다루는 정성적 관계입니다.</li>
+              <li><b>실험값</b> — 압축강도, 슬럼프, 공기량은 실제 시험체를 만들어 측정해야 알 수 있습니다. 이 서비스는 이 값을 예측하지 않습니다.</li>
+            </ul>
+          </details>
+          <details class="card learn">
+            <summary>실제 배합 설계에 더 필요한 것</summary>
+            <ul>
+              <li>시멘트·골재의 밀도, 골재의 입도와 최대치수</li>
+              <li>골재의 함수 상태(표면건조포화상태 기준 보정)</li>
+              <li>설계기준강도와 배합강도, 노출 환경에 따른 내구성 조건</li>
+              <li>시공 조건(타설 방법, 기온, 운반 시간 등)과 시험 배합·검증</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><b>CONCRETE LAB</b> · 콘크리트 배합 원리 학습을 위한 교육용 시뮬레이터 — 계산 결과만으로 실제 강도·품질을 확정할 수 없으며, 실제 배합은 시험으로 검증해야 합니다.</p>
+      <p class="credits">사용한 외부 자료: <a href="https://www.chartjs.org" target="_blank" rel="noopener">Chart.js</a> (MIT License) ·
+        <a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">Pretendard</a> 글꼴 (SIL Open Font License 1.1) ·
+        AI 해설: Anthropic Claude API</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/insight.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
