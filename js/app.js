@@ -695,7 +695,7 @@
       if (o.res.ok && o.data && o.data.text) {
         aiMode = "ai";
         showAnalysis(o.data.text, "ai");
-      } else if (o.res.status === 503 || o.res.status === 404 || o.res.status === 501 || o.res.status === 405) {
+      } else if ((o.res.ok && o.data && o.data.fallback === "rules") || o.res.status === 503 || o.res.status === 404 || o.res.status === 501 || o.res.status === 405) {
         // AI 서버 미설정(무료 운영) — 정상 동작으로 보고 규칙 기반 해설 사용
         aiMode = "rules";
         rulesAnalysis(target);

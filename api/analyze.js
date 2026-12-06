@@ -65,7 +65,8 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "POST 요청만 가능합니다" });
   }
   if (!process.env.ANTHROPIC_API_KEY) {
-    return res.status(503).json({ error: "서버에 API 키가 설정되지 않음" });
+    // 무료 운영: 키가 없는 것은 오류가 아니라 정상 상태 → 화면이 규칙 기반 해설을 쓰도록 알려 줌
+    return res.status(200).json({ fallback: "rules", reason: "AI 미연결(무료 운영) — 규칙 기반 해설 사용" });
   }
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
