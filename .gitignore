@@ -6,3 +6,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 .claude/
+
+# 로컬 작업 규칙 파일(저장소에는 올리지 않음)
+CLAUDE.md
