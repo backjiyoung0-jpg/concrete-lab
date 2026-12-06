@@ -23,6 +23,8 @@
 | Chart.js 4.4.1 (cdnjs) | 그래프 | MIT License |
 | Pretendard 1.3.9 (jsDelivr) | 글꼴 | SIL Open Font License 1.1 |
 | Anthropic Claude API (@anthropic-ai/sdk) | AI 해설 | Anthropic 이용약관 |
+| Pillow (개발용, 서비스에는 포함 안 됨) | 점검 중 찍은 프레임을 GIF로 변환 (`tests/make_gif.py`) | MIT-CMU License |
+| Microsoft Edge 헤드리스 모드 (개발용) | 실제 사이트 자동 점검·캡처 | 설치된 브라우저 사용 |
 | 콘크리트 일반 경향 설명 | 학습 노트·비교 설명 | 교재 수준의 일반론 — **팀원이 사용 교재명 추가 필요** |
 
 ## 남겨 둔 판단
