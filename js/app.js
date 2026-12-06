@@ -325,8 +325,9 @@
   }
 
   // ---------------- render: experiment ----------------
-  function renderExperiment() {
+  function renderExperiment(entering) {
     var r = Calc.calculate(state.main);
+    updateExpMixer(entering);
     showErrors("main", r.ok ? null : r.errors);
     renderCards($("#cards-main"), r);
     renderRatio($("#ratio-main"), r);
@@ -377,11 +378,12 @@
   }
 
   // ---------------- render: result ----------------
-  function renderResult() {
+  function renderResult(entering) {
     var r = Calc.calculate(state.main);
     $("#result-empty").hidden = r.ok;
     $("#result-body").hidden = !r.ok;
     if (!r.ok) return;
+    updateResultMixer(entering);
 
     renderCards($("#cards-result"), r);
     renderGauge($("#gauge-result"), r.wc, "full");
@@ -774,6 +776,70 @@
     if (currentRoute === "ai") renderAISummary();
   }
 
+  // ---------------- mixer animation ----------------
+  // 그림용 부피(L): 1m³ 검토와 같은 절대용적 계산값을 쓰고, 밀도 입력이 잘못됐으면 예시 밀도로 그린다.
+  var mixers = {};
+  var expPoured = false;
+  var expTimer = null, resultTimer = null;
+
+  function getMixer(id) {
+    if (!window.ConcreteMixer) return null;
+    if (!mixers[id]) mixers[id] = new window.ConcreteMixer($("#" + id));
+    return mixers[id];
+  }
+  function mixVolumes() {
+    if (!Calc.calculate(state.main).ok) return null;
+    var v = Calc.volumeCheck(state.main, state.density, state.air);
+    if (!v.ok) v = Calc.volumeCheck(state.main, Calc.DEFAULT_DENSITY, Calc.DEFAULT_AIR);
+    return v.ok ? v.volume : null;
+  }
+  function renderMixLegend(el, vol) {
+    if (!vol) { el.innerHTML = ""; return; }
+    el.innerHTML = window.ConcreteMixer.ORDER.map(function (k) {
+      return '<li><i style="background:' + window.ConcreteMixer.colorOf(k) + '"></i>' +
+        esc(window.ConcreteMixer.NAMES[k]) + ' <b>' + fmt(vol[k], 1) + 'L</b></li>';
+    }).join("");
+  }
+  function updateExpMixer(entering) {
+    var m = getMixer("mixer-exp");
+    if (!m) return;
+    var vol = mixVolumes();
+    renderMixLegend($("#mixer-legend-exp"), vol);
+    clearTimeout(expTimer);
+    setMixButton($("#btn-mix-exp"), false, "섞어 보기");
+    if (!vol) { m.setVolumes({}, false); m.setMessage("입력값을 확인해 주세요"); return; }
+    if (entering) { m.setVolumes(vol, expPoured); expPoured = true; return; }
+    if (currentRoute !== "experiment") { m.setVolumes(vol, true); return; }
+    expTimer = setTimeout(function () { m.setVolumes(vol, false); }, 200);
+  }
+  function setMixButton(btn, busy, idleText) {
+    btn.disabled = busy;
+    btn.textContent = busy ? "섞는 중…" : idleText;
+  }
+  function runMix(m, btn, idleText) {
+    if (m.phase !== "idle") return;
+    setMixButton(btn, true, idleText);
+    m.mix(function () { setMixButton(btn, false, idleText); });
+  }
+  function updateResultMixer(entering) {
+    var m = getMixer("mixer-result");
+    if (!m) return;
+    var vol = mixVolumes();
+    renderMixLegend($("#mixer-legend-result"), vol);
+    clearTimeout(resultTimer);
+    if (!vol) return;
+    var btn = $("#btn-mix-result");
+    m.setVolumes(vol, !!entering);
+    setMixButton(btn, false, "다시 섞기");
+    resultTimer = setTimeout(function () { runMix(m, btn, "다시 섞기"); }, entering ? 600 : 900);
+  }
+  function remix(id, btn, idleText) {
+    var m = getMixer(id);
+    if (!m || !mixVolumes()) return;
+    if (m.mixed) { m.unmix(false); setTimeout(function () { runMix(m, btn, idleText); }, 450); }
+    else runMix(m, btn, idleText);
+  }
+
   // ---------------- routing ----------------
   var ROUTES = ["home", "experiment", "result", "compare", "ai"];
   var currentRoute = "home";
@@ -790,8 +856,8 @@
     $all(".nav a").forEach(function (a) { a.classList.toggle("active", a.dataset.route === r); });
     $("#nav").classList.remove("open");
     $(".nav-toggle").setAttribute("aria-expanded", "false");
-    if (r === "experiment") renderExperiment();
-    if (r === "result") renderResult();
+    if (r === "experiment") renderExperiment(true);
+    if (r === "result") renderResult(true);
     if (r === "compare") renderCompare();
     if (r === "ai") renderAISummary();
     window.scrollTo(0, 0);
@@ -869,6 +935,8 @@
       copyText(shareURL({ a: encodeMix(state.A), b: encodeMix(state.B) }, "#compare"), "🔗 비교 링크를 복사했어요");
     });
     $("#btn-print").addEventListener("click", printReport);
+    $("#btn-mix-exp").addEventListener("click", function () { remix("mixer-exp", this, "섞어 보기"); });
+    $("#btn-mix-result").addEventListener("click", function () { clearTimeout(resultTimer); remix("mixer-result", this, "다시 섞기"); });
 
     $("#btn-mission-reset").addEventListener("click", function () {
       state.missions = {}; saveState(); renderMissions();

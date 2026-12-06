@@ -536,3 +536,15 @@ a { color: var(--navy-2); }
 /* 그리드 칸이 내용(차트 캔버스·표) 너비 때문에 화면 밖으로 넓어지지 않도록 */
 .layout-2 > *, .grid-2 > *, .grid-3 > *, .gauge-pair > *, .stack > * { min-width: 0; }
 .chart-box canvas { max-width: 100%; }
+
+/* ---------- 배합 시뮬레이션(믹서) ---------- */
+.mixer-card { overflow: hidden; }
+.mixer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.mixer-head .card-title { margin: 0; }
+.mixer-canvas { display: block; width: 100%; height: 270px; background: linear-gradient(180deg, #fbfaf7, #f3f1ec); border-radius: 12px; }
+.mixer-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 4px; padding: 0; font-size: 13px; color: var(--text-2); }
+.mixer-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.mixer-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.mixer-legend b { font-variant-numeric: tabular-nums; color: var(--navy); }
+.mixer-card .is-mixing { opacity: .6; pointer-events: none; }
+@media print { .mixer-card { display: none; } }
