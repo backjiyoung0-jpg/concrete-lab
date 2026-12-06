@@ -180,6 +180,10 @@ async function main() {
       check(vp.label, label + " 가로 넘침 없음", info.sw <= info.iw, `문서 폭 ${info.sw}px / 화면 폭 ${info.iw}px`);
       check(vp.label, label + " 오류 없음", errors.length === 0, errors.length ? errors.slice(0, 2).join(" | ") : "콘솔 오류 0건");
       await shot(path.join(SHOTS, `${vp.name}-${ROUTES.findIndex((r) => r[0] === route) + 1}-${route}.png`));
+      if (vp.mobile) { // 휴대폰 첫 화면 크기 캡처 (요약 표용)
+        const r = await cdp.send("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: vp.width, height: vp.height, scale: 1 } });
+        fs.writeFileSync(path.join(SHOTS, `phone-${ROUTES.findIndex((r) => r[0] === route) + 1}-${route}.png`), Buffer.from(r.data, "base64"));
+      }
     }
   }
 

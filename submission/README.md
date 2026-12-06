@@ -17,13 +17,13 @@
 
 | HOME | MIX EXPERIMENT | MIX RESULT | MIX COMPARE | AI ANALYSIS |
 |---|---|---|---|---|
-| ![HOME](../docs/screenshots/mobile-1-home.png) | ![MIX EXPERIMENT](../docs/screenshots/mobile-2-experiment.png) | ![MIX RESULT](../docs/screenshots/mobile-3-result.png) | ![MIX COMPARE](../docs/screenshots/mobile-4-compare.png) | ![AI ANALYSIS](../docs/screenshots/mobile-5-ai.png) |
+| ![HOME](../docs/screenshots/phone-1-home.png) | ![MIX EXPERIMENT](../docs/screenshots/phone-2-experiment.png) | ![MIX RESULT](../docs/screenshots/phone-3-result.png) | ![MIX COMPARE](../docs/screenshots/phone-4-compare.png) | ![AI ANALYSIS](../docs/screenshots/phone-5-ai.png) |
 
 | 재료 투입 (시멘트 250 → 450kg) | 재료 섞기 |
 |---|---|
 | ![재료 투입](../docs/screenshots/anim-1-pour.gif) | ![재료 섞기](../docs/screenshots/anim-2-mix.gif) |
 
-PC 화면은 [화면 캡처](../docs/SCREENSHOTS.md)에서 볼 수 있습니다.
+휴대폰 첫 화면 기준입니다. 전체 화면과 PC 화면은 [화면 캡처](../docs/SCREENSHOTS.md)에서 볼 수 있습니다.
 
 ## 핵심 기능
 

@@ -1,7 +1,7 @@
 # 실제 사이트 자동 점검 결과
 
 - 점검 대상: https://concrete-lab-three.vercel.app
-- 점검 시각: 2026. 12. 6. 오후 5:12:18 (한국 시간)
+- 점검 시각: 2026. 12. 6. 오후 5:55:48 (한국 시간)
 - 점검 도구: `node tests/site-check.js` (헤드리스 msedge 브라우저로 실제 사이트를 사용자처럼 조작)
 - **결과: 62 / 62 통과**
 
@@ -11,13 +11,13 @@
 
 | 항목 | 결과 | 내용 |
 |---|---|---|
-| / | ✅ 통과 | HTTP 200 · 221ms |
-| /css/style.css | ✅ 통과 | HTTP 200 · 50ms |
-| /js/calc.js | ✅ 통과 | HTTP 200 · 45ms |
-| /js/insight.js | ✅ 통과 | HTTP 200 · 35ms |
-| /js/missions.js | ✅ 통과 | HTTP 200 · 45ms |
-| /js/mixer.js | ✅ 통과 | HTTP 200 · 46ms |
-| /js/app.js | ✅ 통과 | HTTP 200 · 39ms |
+| / | ✅ 통과 | HTTP 200 · 792ms |
+| /css/style.css | ✅ 통과 | HTTP 200 · 502ms |
+| /js/calc.js | ✅ 통과 | HTTP 200 · 472ms |
+| /js/insight.js | ✅ 통과 | HTTP 200 · 791ms |
+| /js/missions.js | ✅ 통과 | HTTP 200 · 268ms |
+| /js/mixer.js | ✅ 통과 | HTTP 200 · 372ms |
+| /js/app.js | ✅ 통과 | HTTP 200 · 259ms |
 | /api/analyze (AI 서버 함수) | ✅ 통과 | HTTP 200 — AI 미연결(무료 운영) → 규칙 기반 해설 사용 안내, 정상 |
 | AI 서버 함수 GET 차단 | ✅ 통과 | HTTP 405 |
 | Chart.js CDN | ✅ 통과 | HTTP 200 |
