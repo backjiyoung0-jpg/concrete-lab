@@ -1,5 +1,7 @@
 # 서비스 구조도
 
+![CONCRETE LAB 서비스 구조](diagrams/architecture.png)
+
 ## 1. 전체 구조
 
 ```mermaid
@@ -74,7 +76,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  ME["팀원(본인)<br/>방향 결정 · 전공 검증"] -- "프롬프트·피드백" --> CC["Claude Code<br/>코드 작성 · 테스트 · 기록"]
+  ME["개발자<br/>방향 결정 · 전공 검증"] -- "프롬프트·피드백" --> CC["Claude Code<br/>코드 작성 · 테스트 · 기록"]
   CC -- "결과·질문 보고" --> ME
   CC -- "커밋·푸시" --> GH["GitHub"]
   GH -- "자동 배포" --> VC["Vercel"]
@@ -97,3 +99,6 @@ flowchart LR
 | `tests/calc.test.js` | 계산 검산 자동 테스트 |
 | `tests/site-check.js` | 실제 사이트 자동 점검 + 화면 캡처 |
 | `tests/make_gif.py` | 점검 중 찍은 애니메이션 프레임을 GIF로 변환 |
+| `scripts/demo-video.js` | 실제 사이트를 조작하며 자막 시연 영상(MP4) 생성 |
+| `scripts/mp4-writer.js` | 브라우저 H.264 인코더 출력을 MP4 파일로 묶기 |
+| `scripts/make-diagram.js`, `scripts/diagram.html` | 서비스 구조도 그림 생성 |

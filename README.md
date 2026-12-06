@@ -11,7 +11,7 @@
 
 ## 제출 자료
 - 서비스: https://concrete-lab-three.vercel.app
-- [제출 자료 모음](docs/SUBMISSION.md): 시연 대본 · [화면 캡처](docs/SCREENSHOTS.md) · [서비스 구조도](docs/ARCHITECTURE.md) · [자동 점검 결과](docs/CHECK.md) · [검증](docs/VERIFICATION.md) · [개발 과정 기록](docs/DEVLOG.md) · [개선 목록](docs/IMPROVEMENTS.md) · [변경 이력](docs/CHANGELOG.md)
+- **[한눈에 보기 (submission)](submission/)** · [시연 영상](docs/demo/concrete-lab-demo.mp4) · [화면 캡처](docs/SCREENSHOTS.md) · [서비스 구조도](docs/ARCHITECTURE.md) · [자동 점검 결과](docs/CHECK.md) · [검증](docs/VERIFICATION.md) · [개발 과정 기록](docs/DEVLOG.md) · [개선 목록](docs/IMPROVEMENTS.md) · [변경 이력](docs/CHANGELOG.md)
 
 ![재료 투입 애니메이션](docs/screenshots/anim-1-pour.gif)
 

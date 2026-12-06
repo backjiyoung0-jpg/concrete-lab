@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>CONCRETE LAB 서비스 구조</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; padding: 44px 48px 40px; background: #f4f2ed; font-family: Pretendard, 'Malgun Gothic', sans-serif; color: #1d2433; }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 26px; }
+  h1 { font-size: 34px; font-weight: 800; color: #1f3354; letter-spacing: .01em; }
+  h1 small { font-size: 17px; font-weight: 500; color: #6b7280; margin-left: 14px; }
+  .url { font-size: 16px; color: #8a6a3f; font-weight: 600; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; position: relative; }
+  .col { background: #fff; border: 1px solid #dedad2; border-radius: 18px; padding: 20px 20px 18px; position: relative; box-shadow: 0 6px 20px rgba(31,51,84,.06); }
+  .col + .col::before { content: "➜"; position: absolute; left: -29px; top: 46%; color: #b0793a; font-size: 24px; }
+  .step { font-size: 13px; font-weight: 700; color: #b0793a; letter-spacing: .08em; }
+  .col h2 { font-size: 22px; margin: 4px 0 14px; color: #1f3354; }
+  .item { border: 1px solid #e7e3da; background: #faf9f6; border-radius: 12px; padding: 11px 13px; margin-bottom: 10px; }
+  .item b { display: block; font-size: 15.5px; color: #1f3354; }
+  .item span { display: block; font-size: 13.5px; color: #545b66; line-height: 1.5; margin-top: 3px; }
+  .item.key { background: #1f3354; border-color: #1f3354; }
+  .item.key b { color: #fff; } .item.key span { color: #d6dbe5; }
+  .item code { font-family: Consolas, monospace; font-size: 13px; background: #efece5; padding: 1px 5px; border-radius: 5px; color: #1f3354; }
+  .item.key code { background: rgba(255,255,255,.14); color: #fff; }
+  .bottom { display: grid; grid-template-columns: 1.2fr 1fr 1.3fr; gap: 22px; margin-top: 28px; }
+  .box { background: #fff; border: 1px solid #dedad2; border-radius: 16px; padding: 16px 18px; }
+  .box h3 { font-size: 16px; color: #1f3354; margin-bottom: 8px; }
+  .box p, .box li { font-size: 14px; color: #545b66; line-height: 1.6; }
+  .box ul { padding-left: 18px; }
+  .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .chip { background: #f4efe6; border: 1px solid #e3d6bf; border-radius: 999px; padding: 4px 11px; color: #6b4e25; font-weight: 600; }
+  .arrow { color: #b0793a; }
+  .rule { background: #1f3354; color: #fff; }
+  .rule h3 { color: #e6d3b3; } .rule li { color: #e8ebf1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CONCRETE LAB 서비스 구조 <small>재료 입력 → 코드 계산 → 시각화 → 해설, 모두 브라우저 안에서</small></h1>
+  <div class="url">https://concrete-lab-three.vercel.app</div>
+</header>
+
+<div class="row">
+  <div class="col">
+    <div class="step">① 입력</div>
+    <h2>재료 배합량 (kg)</h2>
+    <div class="item"><b>재료 5종</b><span>시멘트 · 물 · 잔골재 · 굵은골재 · 혼화제</span></div>
+    <div class="item"><b>예시 배합 · 슬라이더</b><span>기본 / 물 적게 / 물 많게 / 혼화제 추가, 물·혼화제 슬라이더</span></div>
+    <div class="item"><b>밀도 · 공기량 (예시값)</b><span>1m³ 부피 검토용, 사용자가 수정 가능</span></div>
+    <div class="item"><b>입력 저장 · 링크 공유</b><span>브라우저 저장(localStorage), 주소에 배합 담기 <code>?mix=350_175_780_1000_0</code> — DB 없음</span></div>
+  </div>
+
+  <div class="col">
+    <div class="step">② 계산 · 검증</div>
+    <h2>calc.js 한 곳에서만</h2>
+    <div class="item key"><b>입력 검증</b><span>빈 값 · 0 이하 · 숫자 아님 → 계산하지 않고 안내</span></div>
+    <div class="item key"><b>배합 계산</b><span>W/C = 물 ÷ 시멘트 × 100, 배합비(시멘트=1), 합계, 혼화제율, 잔골재 비율</span></div>
+    <div class="item key"><b>절대용적 1m³ 검토</b><span>부피 = 질량 ÷ 밀도 + 공기량 → 1,000L와 비교, 1m³ 환산(W/C 유지)</span></div>
+    <div class="item"><b>같은 파일을 함께 사용</b><span>화면 · 미션 판정 · 믹서 그림 · 서버 함수 → 숫자가 어긋날 수 없음</span></div>
+  </div>
+
+  <div class="col">
+    <div class="step">③ 보여 주기</div>
+    <h2>5개 화면</h2>
+    <div class="item"><b>MIX EXPERIMENT</b><span>즉시 계산 카드, 믹서 투입 애니메이션(부피 기준), 실험 미션 5개</span></div>
+    <div class="item"><b>MIX RESULT</b><span>구성비 그래프(Chart.js), W/C 게이지, 재료 섞기, 1m³ 검토, 인쇄</span></div>
+    <div class="item"><b>MIX COMPARE</b><span>배합 A·B 그래프 · 비교표 · 차이 설명</span></div>
+    <div class="item"><b>HOME</b><span>사용 방법 · 교육용 안내</span></div>
+  </div>
+
+  <div class="col">
+    <div class="step">④ 해설</div>
+    <h2>AI ANALYSIS</h2>
+    <div class="item key"><b>규칙 기반 해설 (기본 · 무료)</b><span><code>insight.js</code> — 계산값 / 일반적 경향 / 실험 필요 구분</span></div>
+    <div class="item"><b>Claude 해설 (선택)</b><span>Vercel 서버 함수 <code>api/analyze.js</code>, 서버에서 calc.js로 재계산한 값만 전달</span></div>
+    <div class="item"><b>키가 없을 때</b><span>서버가 "규칙 기반 해설 사용"을 알려 주고 화면은 그대로 동작</span></div>
+    <div class="item"><b>예측 금지</b><span>압축강도(MPa) · 슬럼프(mm) 수치는 추정하지 않음</span></div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="box">
+    <h3>개발 · 배포</h3>
+    <div class="flow">
+      <span class="chip">방향 결정 · 전공 검증</span><span class="arrow">⇄</span>
+      <span class="chip">Claude Code</span><span class="arrow">→</span>
+      <span class="chip">GitHub</span><span class="arrow">→</span>
+      <span class="chip">Vercel 자동 배포</span><span class="arrow">→</span>
+      <span class="chip">실제 사이트 자동 점검</span>
+    </div>
+  </div>
+  <div class="box">
+    <h3>검증</h3>
+    <ul>
+      <li>계산 테스트 <code>tests/calc.test.js</code> · 손계산 대조</li>
+      <li>실제 사이트 자동 점검 62개 항목 (PC · 모바일)</li>
+    </ul>
+  </div>
+  <div class="box rule">
+    <h3>지키는 원칙</h3>
+    <ul>
+      <li>계산은 코드로만 — AI가 만든 숫자를 계산값으로 쓰지 않음</li>
+      <li>계산값 · 일반적 경향 · 실험값을 나눠 표시</li>
+      <li>무료 운영 — 유료 API · DB 없이 동작, API 키는 서버에만</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
