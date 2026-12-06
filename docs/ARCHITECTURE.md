@@ -3,7 +3,7 @@
 ## 1. 전체 구조
 
 ```mermaid
-flowchart LR
+flowchart TB
   U["👩‍🎓 사용자<br/>PC · 모바일 브라우저"]
 
   subgraph V["Vercel (무료 Hobby 플랜)"]
